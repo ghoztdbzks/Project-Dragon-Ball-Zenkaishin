@@ -1,0 +1,30 @@
+GOKU: A JORNADA DO PODER — V12 TESTE
+
+O ZIP contém o jogo HTML5 e o backend WebSocket necessário para os 3 servidores oficiais (5 jogadores por sala).
+
+IMPORTANTE: os servidores ainda NÃO estão publicados na internet. Para ativar o multiplayer, hospede esta pasta como serviço Node.js em uma plataforma que aceite WebSocket (por exemplo, Render ou Railway). O serviço precisa usar HTTPS/WSS.
+
+PASSOS PARA PUBLICAR O SERVIDOR
+1. Crie um serviço Node.js a partir desta pasta (server.js e package.json).
+2. Comando de instalação: npm install
+3. Comando de inicialização: npm start
+4. Após a publicação, copie o endereço HTTPS do serviço e troque https://SEU-SERVIDOR-OFICIAL.onrender.com por wss://SEU-SERVIDOR-OFICIAL.onrender.com na constante OFFICIAL_SERVER_URL no index.html.
+5. Publique o index.html em hospedagem HTTPS ou empacote-o no APK. O APK deve apontar para o mesmo endereço WSS.
+
+SERVIDORES
+- server-1: Servidor 1
+- server-2: Servidor 2
+- server-3: Servidor 3
+Cada servidor aceita até 5 conexões simultâneas. O primeiro jogador conectado coordena a simulação da fase; o backend faz o controle de lotação, lista de jogadores e chat.
+
+CHAT
+O chat é visível aos jogadores do mesmo servidor. Mensagens limitadas a 180 caracteres.
+
+LIMITAÇÕES DESTA VERSÃO DE TESTE
+- O backend é um relay WebSocket com autoridade de sala simplificada; o primeiro jogador é o coordenador da simulação. Não é um servidor dedicado de física/anti-cheat.
+- Se o coordenador sair, a liderança é transferida, mas a simulação não é migrada automaticamente.
+- Não há contas, moderação avançada, persistência de chat, matchmaking ou proteção anti-cheat robusta.
+- O multiplayer só ficará online depois de publicar o backend e configurar o endereço WSS. Não existe servidor oficial já operando por este ZIP sozinho.
+
+TESTES FEITOS
+Sintaxe JavaScript do jogo e do backend verificada com node --check; ZIP validado. O backend não foi executado em ambiente de hospedagem e o teste real com vários aparelhos ainda é necessário.
