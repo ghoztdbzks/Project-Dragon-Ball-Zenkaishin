@@ -6,7 +6,7 @@
 (()=>{
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),stageEl=$('stage');let W=900,H=500,D=1,frame=0,cam=0,active=false,keys={},toastT=0,raf=0;
 // V12: multiplayer por servidores oficiais WebSocket (3 salas, até 5 jogadores cada).
-const OFFICIAL_SERVER_URL='wss://SEU-SERVIDOR-OFICIAL.onrender.com';
+const OFFICIAL_SERVER_URL='wss://goku-jornada-v12.onrender.com';
 let mp={ws:null,connected:false,roomId:null,roomIndex:null,playerId:null,leaderId:null,players:{},isLeader:false,chat:[]};
 function mpStatus(msg){say('ONLINE: '+msg)}
 function mpSend(data){if(mp.ws&&mp.ws.readyState===WebSocket.OPEN){try{mp.ws.send(JSON.stringify(data))}catch(e){}}}
